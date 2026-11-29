@@ -25,7 +25,7 @@ const specialtyLinks: NavChild[] = [
     label: "All Specialties",
     href: "/specialties",
     icon: Layers,
-    description: "Our current focus areas and the specialties we are growing into.",
+    description: "How Home Health and Hospice billing differ, side by side.",
   },
 ];
 

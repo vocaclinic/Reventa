@@ -26,7 +26,7 @@ export function Manifesto() {
   const vows = [
     { icon: Eye, title: "Vigilant", text: "Every claim, deadline, and follow-up is tracked, not left to chance." },
     { icon: Route, title: "Structured", text: "Defined workflows replace ad-hoc billing and tribal knowledge." },
-    { icon: MessagesSquare, title: "Transparent", text: "You always know where your revenue stands, and why." },
+    { icon: MessagesSquare, title: "Transparent", text: "Regular reporting shows where your revenue stands, and why." },
   ];
 
   return (
@@ -140,15 +140,10 @@ export function ValueProposition() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-0 h-px w-0 bg-gold-500 transition-all duration-700 ease-[var(--ease-brand)] group-hover:w-full"
+                  className="absolute top-0 left-0 h-px w-0 bg-gold-500 transition-[transform,background-color,border-color,color,box-shadow,width,opacity] duration-700 ease-[var(--ease-brand)] group-hover:w-full"
                 />
                 <Reveal delay={index * 0.06}>
-                  <div className="flex items-center justify-between">
-                    <Icon aria-hidden="true" className="h-6 w-6 text-gold-600" strokeWidth={1.5} />
-                    <span aria-hidden="true" className="font-display text-lg text-royal-200 italic">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                  <Icon aria-hidden="true" className="h-6 w-6 text-gold-600" strokeWidth={1.5} />
                   <h3 className="mt-10 text-2xl leading-tight">{item.title}</h3>
                   <p className="mt-3 leading-relaxed text-body">{item.description}</p>
                 </Reveal>
@@ -180,22 +175,17 @@ export function ServicesOverview() {
             const Icon = service.icon;
             return (
               <Reveal key={service.title} delay={(index % 3) * 0.06} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-ivory p-8 transition-all duration-500 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-gold-200 hover:bg-white hover:shadow-lift sm:p-9">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-ivory p-8 transition-[transform,background-color,border-color,color,box-shadow,width,opacity] duration-500 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-gold-200 hover:bg-white hover:shadow-lift sm:p-9">
                   <span
                     aria-hidden="true"
                     className="rule-gold absolute inset-x-10 top-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
-                  <div className="flex items-start justify-between">
-                    <IconTile className="transition-colors duration-500 group-hover:bg-royal-900 group-hover:text-gold-400 group-hover:ring-royal-900">
-                      <Icon aria-hidden="true" />
-                    </IconTile>
-                    <span aria-hidden="true" className="font-display text-3xl text-royal-200 italic">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                  <IconTile className="transition-colors duration-500 group-hover:bg-royal-900 group-hover:text-gold-400 group-hover:ring-royal-900">
+                    <Icon aria-hidden="true" />
+                  </IconTile>
                   <h3 className="mt-8 text-[1.75rem] leading-tight">{service.title}</h3>
                   <p className="mt-3 leading-relaxed text-body">{service.description}</p>
-                  <ul className="mt-7 space-y-3 border-t border-line pt-7">
+                  <ul className="mt-7 hidden space-y-3 border-t border-line pt-7 md:block">
                     {service.points.map((point) => (
                       <li key={point} className="flex items-center gap-3 text-[0.93rem] text-royal-700">
                         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-500" />
@@ -241,7 +231,7 @@ export function SpecialtiesSection() {
               Specialized RCM for <em className="text-gold-600">the providers we serve.</em>
             </>
           }
-          description="We are starting with two specialties that each have their own reimbursement rules, documentation requirements, and billing workflows, and we treat them that way."
+          description="Home Health and Hospice each have their own reimbursement rules, documentation requirements, and billing workflows. We run them as separate specialties."
         />
 
         <div className="mt-16 grid gap-6 lg:grid-cols-2">
@@ -249,12 +239,9 @@ export function SpecialtiesSection() {
             <article className="bg-royal-stage relative isolate flex h-full flex-col overflow-hidden rounded-[32px] p-8 text-royal-200 shadow-lift sm:p-12">
               <div aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
               <div aria-hidden="true" className="bg-grid-dark mask-fade-b absolute inset-0 -z-10" />
-              <div className="flex items-center justify-between">
-                <IconTile tone="dark">
-                  <House aria-hidden="true" />
-                </IconTile>
-                <span className="font-display text-lg text-gold-400 italic">Specialty 01</span>
-              </div>
+              <IconTile tone="dark">
+                <House aria-hidden="true" />
+              </IconTile>
               <h3 className="mt-10 text-4xl text-white sm:text-5xl">Home Health RCM</h3>
               <ul aria-label="Key Home Health workflows" className="mt-5 flex flex-wrap gap-2">
                 {["PDGM", "NOA", "OASIS", "30-day periods"].map((tag) => (
@@ -299,12 +286,9 @@ export function SpecialtiesSection() {
                 aria-hidden="true"
                 className="absolute -right-24 -bottom-24 -z-10 h-80 w-80 rounded-full bg-gold-100 blur-3xl"
               />
-              <div className="flex items-center justify-between">
-                <IconTile tone="royal">
-                  <HeartHandshake aria-hidden="true" />
-                </IconTile>
-                <span className="font-display text-lg text-gold-700 italic">Specialty 02</span>
-              </div>
+              <IconTile tone="royal">
+                <HeartHandshake aria-hidden="true" />
+              </IconTile>
               <h3 className="mt-10 text-4xl sm:text-5xl">Hospice RCM</h3>
               <ul aria-label="Key Hospice workflows" className="mt-5 flex flex-wrap gap-2">
                 {["NOE", "Benefit periods", "Levels of care", "Monthly claims"].map((tag) => (
@@ -393,7 +377,7 @@ export function WhyRevdian() {
             eyebrow="Why Revdian"
             title={
               <>
-                Why providers choose Revdian <em className="text-gold-gradient pr-1">to stand guard.</em>
+                How Revdian <em className="text-gold-gradient pr-1">stands guard.</em>
               </>
             }
             description="We believe effective revenue cycle management starts with understanding how healthcare organizations operate. Our approach combines structured processes, operational expertise, and technology to support more organized and transparent revenue operations."
@@ -417,7 +401,7 @@ export function WhyRevdian() {
   );
 }
 
-export const defaultProcessSteps = [
+const defaultProcessSteps = [
   {
     title: "Understand",
     description:

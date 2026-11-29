@@ -3,6 +3,9 @@ import { TriangleAlert } from "lucide-react";
 import { Container } from "@/components/ui/Layout";
 import { PageHero } from "./PageHero";
 
+/** Date of the most recent revision to the legal pages. Update it whenever their text changes. */
+export const LEGAL_LAST_UPDATED = "November 29, 2026";
+
 export function LegalPage({
   title,
   breadcrumb,
@@ -31,6 +34,9 @@ export function LegalPage({
                 agreements, and applicable law before it is relied upon.
               </p>
             </div>
+            <p className="mb-8 text-sm text-muted">
+              Last updated: <time>{LEGAL_LAST_UPDATED}</time>
+            </p>
             <div className="legal-content">{children}</div>
           </div>
         </Container>

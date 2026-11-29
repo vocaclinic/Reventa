@@ -50,7 +50,7 @@ const approach = [
     icon: Eye,
     title: "Transparent partnership",
     description:
-      "Agreed metrics, regular reporting, and open communication mean you always know where things stand.",
+      "Agreed metrics, regular reporting, and open communication keep you informed about where things stand.",
   },
 ];
 
@@ -166,7 +166,7 @@ export default function AboutPage() {
             id="values-heading"
             eyebrow="Core values"
             title="The Values Behind Our Work"
-            description="What our clients can expect from us, every day."
+            description="What you can expect from us when we work together."
           />
           <div className="mt-14">
             <CardGrid items={values} columns={3} />

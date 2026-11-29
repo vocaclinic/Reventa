@@ -9,15 +9,16 @@ const routes: { path: string; priority: number; changeFrequency: "monthly" | "ye
   { path: "/specialties", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
-  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly" },
+  // The legal pages are left out while they are noindex templates awaiting counsel review.
 ];
 
+/** Date the site content last changed meaningfully. Update it with content releases. */
+const CONTENT_UPDATED = new Date("2026-11-29");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return routes.map((route) => ({
     url: absoluteUrl(route.path),
-    lastModified,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

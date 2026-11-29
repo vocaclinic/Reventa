@@ -73,7 +73,15 @@ Visitors see the "request received" message only after a provider confirms deliv
 
 **To add a direct integration** (for example a CRM SDK or a database), add a provider function in `lib/contact/delivery.ts` and a matching `case` in `deliverLead()`. The form UI talks only to `submitContactForm()` in `lib/contact/client.ts`, so it does not need to change.
 
-Built-in spam protection is a hidden honeypot field plus server-side validation. For a high-traffic site, consider adding rate limiting or a CAPTCHA (for example Cloudflare Turnstile) in `app/api/contact/route.ts`.
+The form offers three organization types: Home Health Agency, Hospice and Other (`organizationTypes` in `lib/contact/schema.ts`).
+
+**Spam and abuse protection** (all in `app/api/contact/route.ts` and `lib/contact/`):
+
+- **Request checks:** the route accepts only `Content-Type: application/json`, bodies up to 20 KB, and, when the browser sends an `Origin` header, only requests from the site's own host.
+- **Rate limiting:** 5 submissions per 10 minutes per IP address, and 30 per 10 minutes in total, per server instance (`lib/contact/rate-limit.ts`). Over the limit, the visitor sees a "too many requests" message. The counts live in memory, so they reset on restart and are not shared between serverless instances; treat it as a speed bump, not a guarantee.
+- **Honeypot:** a hidden `website` field. If it is filled in, the route answers as if the lead was delivered but sends nothing.
+- **Cloudflare Turnstile (optional):** set both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to show the widget on the form and verify every submission with Cloudflare (`lib/contact/turnstile.ts`). This is the real bot defence. With either key missing, Turnstile is off and the form works without it.
+- **Validation:** the server re-checks every field with the same rules as the browser and strips control characters.
 
 > The form asks visitors not to include protected health information (PHI), and they must tick a box confirming this. Keep that safeguard unless the whole pipeline (hosting, provider and storage) is covered by appropriate agreements and controls.
 
@@ -113,8 +121,12 @@ This app needs a Node.js runtime because the contact form uses an API route; eve
 **Vercel (recommended)**
 
 1. Push the project to a Git repository and import it in Vercel.
-2. Add the environment variables: `NEXT_PUBLIC_SITE_URL`, plus `CONTACT_PROVIDER`, `CONTACT_WEBHOOK_URL` and optionally `CONTACT_WEBHOOK_SECRET`.
-3. Deploy, then add your custom domain.
+2. Add the environment variables (see `.env.example`):
+   - `NEXT_PUBLIC_SITE_URL` (optional; defaults to `https://revdian.com`).
+   - **Email delivery:** `CONTACT_PROVIDER=smtp`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (an app password), plus optionally `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`.
+   - **Or webhook delivery:** `CONTACT_PROVIDER=webhook`, `CONTACT_WEBHOOK_URL` and optionally `CONTACT_WEBHOOK_SECRET`.
+   - **Optional bot check:** `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (both, or neither). `NEXT_PUBLIC_` values are built into the page, so redeploy after changing the site key.
+3. Deploy, then add your custom domain. Requests to `www.revdian.com` are permanently redirected to `https://revdian.com` (`next.config.ts`), so add both domains.
 
 **Other hosts** (Netlify, AWS Amplify, Render, a Docker container or your own server): run `npm run build`, then `npm run start` with the same environment variables. The server listens on port 3000 by default; use `-p` or the `PORT` variable to change it.
 

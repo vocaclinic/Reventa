@@ -111,43 +111,35 @@ export default function ContactPage() {
             </ol>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div id="consultation" className="bg-royal-stage relative isolate mt-12 overflow-hidden rounded-[28px] p-8 text-royal-200 shadow-lift">
-              <div className="flex items-center gap-4">
-                <IconTile tone="dark">
-                  <CalendarClock aria-hidden="true" />
-                </IconTile>
-                <h2 className="text-2xl text-white">Prefer to schedule a consultation?</h2>
+          {/* Shown only once a real booking page exists; until then the form is the single way to book. */}
+          {siteConfig.schedulingUrl && (
+            <Reveal delay={0.1}>
+              <div
+                id="consultation"
+                className="bg-royal-stage relative isolate mt-12 overflow-hidden rounded-[28px] p-8 text-royal-200 shadow-lift"
+              >
+                <div className="flex items-center gap-4">
+                  <IconTile tone="dark">
+                    <CalendarClock aria-hidden="true" />
+                  </IconTile>
+                  <h2 className="text-2xl text-white">Prefer to pick a time yourself?</h2>
+                </div>
+                <p className="mt-4 text-[0.94rem] leading-relaxed">
+                  Choose a time that works for you using our online scheduler.
+                </p>
+                <ButtonLink
+                  href={siteConfig.schedulingUrl}
+                  variant="accent"
+                  className="mt-5"
+                  arrow
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open the scheduler
+                </ButtonLink>
               </div>
-              {siteConfig.schedulingUrl ? (
-                <>
-                  <p className="mt-4 text-[0.94rem] leading-relaxed">
-                    Choose a time that works for you using our online scheduler.
-                  </p>
-                  <ButtonLink
-                    href={siteConfig.schedulingUrl}
-                    variant="accent"
-                    className="mt-5"
-                    arrow
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Book a Consultation
-                  </ButtonLink>
-                </>
-              ) : (
-                <>
-                  <p className="mt-4 text-[0.94rem] leading-relaxed">
-                    Online booking is not available yet. Submit the form and include a few preferred days and times in
-                    your message — we&apos;ll follow up to confirm a consultation.
-                  </p>
-                  <ButtonLink href="#contact-form" variant="accent" className="mt-5" arrow>
-                    Request a Consultation
-                  </ButtonLink>
-                </>
-              )}
-            </div>
-          </Reveal>
+            </Reveal>
+          )}
 
           <Reveal delay={0.14}>
             <ul className="mt-10 space-y-5">

@@ -24,7 +24,7 @@ function ServiceIndex() {
     >
       <p className="px-3 pt-2 pb-3 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Jump to a service</p>
       <ul className="grid gap-1 sm:grid-cols-2">
-        {services.map((service, index) => {
+        {services.map((service) => {
           const Icon = service.icon;
           return (
             <li key={service.slug}>
@@ -36,9 +36,6 @@ function ServiceIndex() {
                   <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
                 </span>
                 <span className="min-w-0 flex-1 text-[0.9rem] font-semibold text-royal-800">{service.navLabel}</span>
-                <span aria-hidden="true" className="text-xs font-semibold text-royal-200">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
               </Link>
             </li>
           );
@@ -81,14 +78,9 @@ export default function ServicesPage() {
               <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-14">
                 <Reveal className="lg:col-span-5">
                   <div className="lg:sticky lg:top-28">
-                    <div className="flex items-center gap-4">
-                      <IconTile tone="royal">
-                        <Icon aria-hidden="true" />
-                      </IconTile>
-                      <span className="font-display text-sm font-medium tracking-[0.14em] text-muted uppercase">
-                        Service {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
+                    <IconTile tone="royal">
+                      <Icon aria-hidden="true" />
+                    </IconTile>
                     <h2 className="mt-6 text-3xl leading-tight font-medium sm:text-[2.1rem]">{service.title}</h2>
                     <p className="mt-4 text-lg leading-relaxed text-body">{service.summary}</p>
                     <ul aria-label={`${service.title} includes`} className="mt-6 flex flex-wrap gap-2">
@@ -180,8 +172,8 @@ export default function ServicesPage() {
             />
           </div>
           <p className="mx-auto mt-10 max-w-3xl text-center text-[0.94rem] leading-relaxed text-muted">
-            Final workflows are determined by applicable payer rules and the terms of each client agreement. Revdian
-            RCM does not guarantee specific reimbursement, collection, or denial outcomes.
+            Final workflows are determined by applicable payer rules and the terms of each client agreement. Revdian does
+            not guarantee specific reimbursement, collection, or denial outcomes.
           </p>
         </Container>
       </Section>

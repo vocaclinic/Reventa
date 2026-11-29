@@ -7,6 +7,7 @@ export const metadata = createMetadata({
   title: "Terms and Conditions | Revdian",
   description: "Terms and conditions governing the use of the Revdian website.",
   path: "/terms-and-conditions",
+  noIndex: true,
 });
 
 export default function TermsPage() {
@@ -67,8 +68,7 @@ export default function TermsPage() {
       <h2>8. Disclaimer and limitation of liability</h2>
       <p>
         The website is provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest extent permitted by
-        law, Revdian is not liable for any damages arising from your use of the website. [To be finalized by legal
-        counsel.]
+        law, Revdian is not liable for any damages arising from your use of the website. {/* TODO(legal): To be finalized by legal counsel. */}
       </p>
 
       <h2>9. Governing law</h2>

@@ -45,7 +45,7 @@ export function OperatingModel() {
           </span>
           <span>
             <span className="block text-[14px] font-bold">Your organization</span>
-            <span className="block text-[12px] font-medium text-royal-900/80">Defined roles, regular updates</span>
+            <span className="block text-[12px] font-medium text-royal-900">Defined roles, regular updates</span>
           </span>
           <MessagesSquare className="ml-auto h-5 w-5 opacity-70" />
         </div>

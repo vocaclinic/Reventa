@@ -22,7 +22,6 @@
   --color-royal-800: #203966;
   --color-royal-700: #243F70;
   --color-royal-600: #34528A;
-  --color-royal-500: #4F6A9C;
   --color-royal-200: #C8D1E2;
   --color-royal-100: #E3E8F1;
   --color-royal-50: #F0F3F8;
@@ -36,9 +35,8 @@
   --color-gold-50: #FAF5E8;
 
   --color-ivory: #F7F4ED;
-  --color-ivory-deep: #EFEADF;
   --color-body: #48556F;
-  --color-muted: #6B7590;
+  --color-muted: #5F6984;
   --color-line: #E6E0D2;
 
   /* Functional only: form validation messages. Not a brand colour. */
@@ -55,7 +53,6 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-marquee: marquee 48s linear infinite;
-  --animate-shimmer: shimmer 3.2s var(--ease-brand) infinite;
 
   @keyframes marquee {
     from {
@@ -66,14 +63,6 @@
     }
   }
 
-  @keyframes shimmer {
-    0% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -200% 0;
-    }
-  }
 }
 
 @layer base {

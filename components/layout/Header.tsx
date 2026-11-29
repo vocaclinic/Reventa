@@ -22,6 +22,11 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // On the homepage the header sits inside the navy hero panel until the visitor scrolls.
+  const isHome = pathname === "/";
+  const onDark = isHome && !scrolled && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -36,11 +41,31 @@ export function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Prevent the page behind the mobile menu from scrolling.
+  // While the mobile menu is open: lock page scroll, hide the page from assistive tech and
+  // keyboard focus, close on Escape, and close if the viewport grows to the desktop layout
+  // (e.g. a tablet rotated to landscape), where the menu and its toggle are hidden.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const background = [document.getElementById("main"), document.getElementById("site-footer")];
+    document.body.style.overflow = "hidden";
+    background.forEach((el) => el?.setAttribute("inert", ""));
+
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setMobileOpen(false);
+    const onChange = (event: MediaQueryListEvent) => event.matches && close();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggleRef.current?.focus();
+      }
+    };
+    desktop.addEventListener("change", onChange);
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      background.forEach((el) => el?.removeAttribute("inert"));
+      desktop.removeEventListener("change", onChange);
+      document.removeEventListener("keydown", onKey);
     };
   }, [mobileOpen]);
 
@@ -49,13 +74,19 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
-        scrolled || mobileOpen
-          ? "border-line bg-ivory/85 shadow-[0_18px_40px_-28px_rgb(28_51_95/0.35)] backdrop-blur-xl"
-          : "border-transparent bg-ivory",
+        // The homepage hero slides up beneath the header so the logo sits inside the navy panel.
+        isHome && "-mb-20",
+        onDark
+          ? "border-transparent bg-transparent"
+          : scrolled || mobileOpen
+            ? "border-line bg-ivory/85 shadow-[0_18px_40px_-28px_rgb(28_51_95/0.35)] backdrop-blur-xl"
+            : "border-transparent bg-ivory",
       )}
     >
-      <div className="mx-auto flex h-[80px] w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
-        <Logo />
+      {/* On the homepage, match the hero panel's inset so the logo lines up with the headline. */}
+      <div className={cn(isHome && "px-2.5 sm:px-4")}>
+      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
+        <Logo tone={onDark ? "dark" : "light"} />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -65,6 +96,7 @@ export function Header() {
                   key={item.label}
                   item={item}
                   active={isActive(pathname, item)}
+                  onDark={onDark}
                   open={openMenu === item.label}
                   setOpen={(value) => setOpenMenu(value ? item.label : null)}
                 />
@@ -73,7 +105,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item) ? "page" : undefined}
-                    className={navLinkClass(isActive(pathname, item))}
+                    className={navLinkClass(isActive(pathname, item), onDark)}
                   >
                     {item.label}
                   </Link>
@@ -85,13 +117,19 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <ButtonLink href="/contact" variant="primary" size="sm" arrow>
+            <ButtonLink href="/contact" variant={onDark ? "accent" : "primary"} size="sm" arrow>
               Book a Consultation
             </ButtonLink>
           </div>
           <button
+            ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-royal-700 ring-1 ring-royal-700/20 transition hover:bg-royal-50 lg:hidden"
+            className={cn(
+              "inline-flex h-11 w-11 items-center justify-center rounded-full ring-1 transition lg:hidden",
+              onDark
+                ? "text-white ring-white/30 hover:bg-white/10"
+                : "text-royal-700 ring-royal-700/20 hover:bg-royal-50",
+            )}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -100,6 +138,7 @@ export function Header() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+      </div>
       </div>
     </header>
 
@@ -111,22 +150,27 @@ export function Header() {
   );
 }
 
-function navLinkClass(active: boolean) {
+function navLinkClass(active: boolean, onDark = false) {
   return cn(
-    "relative inline-flex h-10 items-center rounded-full px-3.5 text-[0.92rem] font-medium tracking-[-0.005em] transition-colors",
-    "after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rotate-45 after:bg-gold-500 after:transition-opacity",
-    active ? "text-royal-700 after:opacity-100" : "text-royal-700/70 hover:text-royal-700 after:opacity-0",
+    "relative inline-flex h-10 items-center rounded-full px-3.5 text-[0.95rem] font-medium tracking-[-0.005em] transition-colors",
+    "after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rotate-45 after:transition-opacity",
+    onDark ? "after:bg-gold-400" : "after:bg-gold-500",
+    active
+      ? cn(onDark ? "text-white" : "text-royal-700", "after:opacity-100")
+      : cn(onDark ? "text-royal-100 hover:text-white" : "text-royal-700/85 hover:text-royal-700", "after:opacity-0"),
   );
 }
 
 function DesktopDropdown({
   item,
   active,
+  onDark,
   open,
   setOpen,
 }: {
   item: NavItem;
   active: boolean;
+  onDark: boolean;
   open: boolean;
   setOpen: (open: boolean) => void;
 }) {
@@ -184,7 +228,7 @@ function DesktopDropdown({
         <Link
           href={item.href}
           aria-current={active ? "page" : undefined}
-          className={cn(navLinkClass(active), "pr-1.5")}
+          className={cn(navLinkClass(active, onDark), "pr-1.5")}
         >
           {item.label}
         </Link>
@@ -195,7 +239,10 @@ function DesktopDropdown({
           aria-controls={panelId}
           aria-label={`${open ? "Hide" : "Show"} ${item.label} menu`}
           onClick={() => setOpen(!open)}
-          className="inline-flex h-8 w-6 items-center justify-center rounded-md text-royal-700/50 transition hover:text-royal-700"
+          className={cn(
+            "inline-flex h-8 w-6 items-center justify-center rounded-md transition",
+            onDark ? "text-royal-100 hover:text-white" : "text-royal-700/75 hover:text-royal-700",
+          )}
         >
           <ChevronDown
             aria-hidden="true"
@@ -280,7 +327,7 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-[80px] bottom-0 z-40 overflow-y-auto border-t border-line bg-ivory lg:hidden"
+      className="fixed inset-x-0 top-[80px] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-ivory lg:hidden"
     >
       <nav aria-label="Mobile" className="mx-auto flex min-h-full max-w-7xl flex-col px-5 pt-4 pb-8 sm:px-6">
         <ul className="divide-y divide-line">
@@ -320,7 +367,7 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
                   {item.label}
                   <ChevronDown
                     aria-hidden="true"
-                    className={cn("h-5 w-5 text-royal-700/50 transition-transform", isOpen && "rotate-180")}
+                    className={cn("h-5 w-5 text-royal-700/75 transition-transform", isOpen && "rotate-180")}
                   />
                 </button>
                 <AnimatePresence initial={false}>

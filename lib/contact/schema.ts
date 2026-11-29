@@ -3,10 +3,12 @@
  * Shared by the client form and the /api/contact route so rules never drift.
  */
 
+/** Turnstile widget action; the server checks it. Lives here so the client never imports turnstile.ts. */
+export const TURNSTILE_ACTION = "contact";
+
 export const organizationTypes = [
   "Home Health Agency",
   "Hospice",
-  "Medical Practice",
   "Other",
 ] as const;
 
@@ -61,7 +63,7 @@ export const emptyContactForm: ContactFormValues = {
   website: "",
 };
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 export const limits = { short: 120, email: 254, phone: 30, message: 3000 } as const;
 
@@ -106,7 +108,10 @@ export function validateContact(values: ContactFormValues): FieldErrors {
 /** Coerces untrusted input (e.g. a JSON request body) into the form shape. */
 export function normalizeContact(input: unknown): ContactFormValues {
   const raw = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
-  const str = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+  // Single-line fields drop every control character (U+0000–U+001F, U+007F); the message keeps "\n" only.
+  const str = (value: unknown) => (typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, "").trim() : "");
+  const multiline = (value: unknown) =>
+    typeof value === "string" ? value.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim() : "";
   return {
     fullName: str(raw.fullName),
     email: str(raw.email),
@@ -114,8 +119,10 @@ export function normalizeContact(input: unknown): ContactFormValues {
     organization: str(raw.organization),
     organizationType: str(raw.organizationType),
     challenge: str(raw.challenge),
-    services: Array.isArray(raw.services) ? raw.services.filter((s): s is string => typeof s === "string").slice(0, 10) : [],
-    message: typeof raw.message === "string" ? raw.message.trim() : "",
+    services: Array.isArray(raw.services)
+      ? raw.services.filter((s): s is string => typeof s === "string").slice(0, 10).map(str)
+      : [],
+    message: multiline(raw.message),
     phiAcknowledged: raw.phiAcknowledged === true,
     website: str(raw.website),
   };

@@ -9,7 +9,6 @@ import type { LucideIcon } from "lucide-react";
  */
 type SiteConfig = {
   name: string;
-  shortName: string;
   tagline: string;
   description: string;
   url: string;
@@ -19,11 +18,10 @@ type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: "Revdian",
-  shortName: "Revdian",
   /** Revdian = revenue + guardian. Keep the tagline and headlines on that idea. */
   tagline: "Revenue, Guarded.",
   description:
-    "Revdian guards the revenue cycle for Home Health, Hospice, and healthcare providers across the United States with technology-enabled billing, claims, A/R, and denial management support.",
+    "Revenue cycle management for Home Health and Hospice providers across the U.S.: billing, claims, A/R, and denial management with clear reporting.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://revdian.com").replace(/\/$/, ""),
 
   contact: {
