@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -23,10 +23,21 @@ export function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // On the homepage the header sits inside the navy hero panel until the visitor scrolls.
   const isHome = pathname === "/";
   const onDark = isHome && !scrolled && !mobileOpen;
+
+  // Colour changes animate only while scrolling. On a page change the header switches look instantly,
+  // so it never passes through a washed-out half-navy, half-ivory state.
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    header.dataset.instant = "";
+    const timer = window.setTimeout(() => delete header.dataset.instant, 200);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -72,6 +83,7 @@ export function Header() {
   return (
     <>
     <header
+      ref={headerRef}
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
         // The homepage hero slides up beneath the header so the logo sits inside the navy panel.

@@ -83,7 +83,7 @@ export default function ContactPage() {
               </li>
             </ol>
           </nav>
-          <Reveal>
+          <div>
             <Eyebrow className="mt-8">Contact us</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.02] sm:text-6xl">
               Let&apos;s talk about <em className="text-gold-600">your revenue cycle.</em>
@@ -92,7 +92,7 @@ export default function ContactPage() {
               Tell us a little about your organization and the challenges you are facing. Our team will use this
               information to understand your requirements and discuss potential next steps.
             </p>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.06}>
             <h2 className="mt-14 text-3xl">What happens next</h2>
@@ -169,7 +169,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.08}>
+        <div>
           <div
             id="contact-form"
             className="relative rounded-[32px] border border-line bg-white p-6 shadow-lift sm:p-10 lg:sticky lg:top-28"
@@ -180,7 +180,7 @@ export default function ContactPage() {
             </p>
             <ContactForm />
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

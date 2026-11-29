@@ -41,7 +41,7 @@ export function Hero() {
         />
 
         <Container className="grid items-center gap-16 pt-32 pb-20 sm:pt-36 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pt-40 lg:pb-28">
-          <Reveal>
+          <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-gold-400/30 bg-white/[0.06] py-1.5 pr-4 pl-1.5 text-[0.8rem] font-medium text-royal-100 backdrop-blur">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-400 text-royal-900">
                 <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
@@ -77,7 +77,7 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.15}>
             <HeroDashboard />

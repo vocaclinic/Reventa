@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container, Eyebrow } from "@/components/ui/Layout";
-import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,7 +57,7 @@ export function PageHero({
               </li>
             </ol>
           </nav>
-          <Reveal>
+          <div>
             {eyebrow && (
               <Eyebrow tone="dark" className="mt-10">
                 {eyebrow}
@@ -68,9 +67,9 @@ export function PageHero({
             {description && <p className="mt-7 max-w-2xl text-lg leading-relaxed text-royal-100/90 sm:text-xl">{description}</p>}
             {actions && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{actions}</div>}
             {children}
-          </Reveal>
+          </div>
         </div>
-        {aside && <Reveal delay={0.12}>{aside}</Reveal>}
+        {aside && <div>{aside}</div>}
       </Container>
     </section>
     </div>

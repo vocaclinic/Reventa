@@ -246,3 +246,9 @@
 .animate-pulse-ring {
   animation: pulse-ring 2.4s var(--ease-brand) infinite;
 }
+
+/* Set by the header for a moment after each page change so its look switches without a cross-fade. */
+header[data-instant],
+header[data-instant] * {
+  transition: none !important;
+}

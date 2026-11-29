@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${geist.variable} ${newsreader.variable} ${plusJakarta.variable}`}>
+    <html lang="en-US" data-scroll-behavior="smooth" className={`${geist.variable} ${newsreader.variable} ${plusJakarta.variable}`}>
       <head>
         <noscript>
           {/* Without JavaScript, scroll-reveal content must not stay hidden. */}
