@@ -34,7 +34,6 @@ export function Manifesto() {
       <Container className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         <Reveal>
           <div className="relative overflow-hidden rounded-[32px] border border-line bg-ivory p-8 sm:p-12">
-            <div aria-hidden="true" className="bg-grid mask-fade-b absolute inset-0" />
             <div className="relative">
               <LogoMark className="h-14 w-14" />
               <p className="mt-10 font-display text-5xl tracking-[-0.03em] text-royal-900 sm:text-6xl">
@@ -238,7 +237,6 @@ export function SpecialtiesSection() {
           <Reveal className="h-full">
             <article className="bg-royal-stage relative isolate flex h-full flex-col overflow-hidden rounded-[32px] p-8 text-royal-200 shadow-lift sm:p-12">
               <div aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
-              <div aria-hidden="true" className="bg-grid-dark mask-fade-b absolute inset-0 -z-10" />
               <IconTile tone="dark">
                 <House aria-hidden="true" />
               </IconTile>
@@ -364,7 +362,6 @@ const whyPoints = [
 export function WhyRevdian() {
   return (
     <Section tone="royal" labelledBy="why-heading">
-      <div aria-hidden="true" className="bg-grid-dark mask-fade-y absolute inset-0 -z-10" />
       <Container className="relative grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
         <Reveal className="order-2 lg:order-1">
           <OperatingModel />

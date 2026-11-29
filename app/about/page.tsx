@@ -112,7 +112,6 @@ export default function AboutPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal className="h-full">
               <article className="relative isolate h-full overflow-hidden rounded-[28px] bg-royal-900 p-9 sm:p-12">
-                <div aria-hidden="true" className="bg-grid-dark mask-fade-b absolute inset-0 -z-10" />
                 <div aria-hidden="true" className="absolute -top-20 -right-20 -z-10 h-64 w-64 rounded-full bg-gold-500/20 blur-3xl" />
                 <div>
                   <IconTile tone="dark">

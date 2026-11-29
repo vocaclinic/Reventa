@@ -61,7 +61,6 @@ export default function ContactPage() {
 
   return (
     <section className="relative isolate overflow-hidden bg-ivory">
-      <div aria-hidden="true" className="bg-grid mask-fade-y absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="absolute -top-40 left-[-10%] -z-10 h-[30rem] w-[30rem] rounded-full bg-gold-100 blur-3xl"

@@ -30,15 +30,6 @@ export function Hero() {
     <section className="bg-ivory px-2.5 pt-1 sm:px-4 sm:pt-2">
       <div className="bg-royal-stage stage-frame relative isolate overflow-hidden text-royal-200">
         <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0 -z-10" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-16 -right-48 -z-10 h-[40rem] w-[40rem] rounded-full border border-gold-400/15"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-40 -right-24 -z-10 h-[30rem] w-[30rem] rounded-full border border-gold-400/10"
-        />
 
         <Container className="grid items-center gap-16 pt-32 pb-20 sm:pt-36 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pt-40 lg:pb-28">
           <div>

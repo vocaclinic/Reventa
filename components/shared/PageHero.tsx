@@ -30,11 +30,6 @@ export function PageHero({
     <div className="bg-ivory px-2.5 pt-1 sm:px-4 sm:pt-2">
     <section className="bg-royal-stage stage-frame relative isolate overflow-hidden text-royal-200">
       <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-gold-400/15"
-      />
       <Container
         className={cn(
           "py-16 sm:py-20 lg:py-28",
