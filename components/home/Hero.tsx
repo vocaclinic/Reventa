@@ -40,10 +40,16 @@ export function Hero() {
               Healthcare Revenue Cycle Management
             </p>
 
-            <h1 className="mt-9 text-[3.6rem] leading-[0.95] font-normal text-white sm:text-[5.2rem] lg:text-[5.4rem] xl:text-[6.4rem]">
+            <h1 className="mt-9 text-[3.6rem] leading-[1] font-normal text-white sm:text-[5.2rem] lg:text-[5.4rem] xl:text-[6.4rem]">
               Revenue,
               <br />
-              <em className="text-gold-gradient pr-2 font-normal">guarded.</em>
+              {/* Italic is weighted up and capped at a text optical size so it matches the visual
+                  weight of "Revenue," on dark blue; looser tracking keeps "rde" from crowding.
+                  background-clip:text only paints inside the box, so the padding (cancelled by
+                  equal negative margins) gives the italic "g" overhang and descender room. */}
+              <em className="text-gold-gradient -mt-[0.15em] -mb-[0.2em] -ml-[0.12em] inline-block pt-[0.1em] pr-[0.12em] pb-[0.2em] pl-[0.12em] font-medium tracking-[-0.01em] [font-variation-settings:'opsz'_36]">
+                guarded.
+              </em>
             </h1>
 
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-royal-100/90 sm:text-xl">
