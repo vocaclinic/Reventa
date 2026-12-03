@@ -64,7 +64,7 @@ export function HeroDashboard() {
                   />
                 ))}
               </div>
-              <div className="mt-1 flex justify-between text-[8.5px] font-medium text-muted">
+              <div className="mt-1 flex justify-between text-[10px] font-medium text-muted">
                 <span>0–30</span>
                 <span>90+</span>
               </div>
@@ -129,7 +129,7 @@ export function HeroDashboard() {
                     </span>
                     <span
                       className={cn(
-                        "mt-2 text-[8.5px] font-medium sm:text-[10px]",
+                        "mt-2 text-[10px] font-medium sm:text-[10px]",
                         step.state === "next" ? "text-muted" : "text-royal-700",
                       )}
                     >
@@ -146,7 +146,7 @@ export function HeroDashboard() {
             <div className="rounded-2xl border border-line p-3.5 sm:col-span-3 sm:p-4">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-royal-800">Payment tracking</span>
-                <span className="flex items-center gap-3 text-[9.5px] text-muted">
+                <span className="flex items-center gap-3 text-[10px] text-muted">
                   <span className="flex items-center gap-1">
                     <span className="h-1.5 w-3 rounded-full bg-gold-500" /> Posted
                   </span>
@@ -186,7 +186,7 @@ export function HeroDashboard() {
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-              <div className="mt-1.5 flex justify-between text-[9px] text-muted">
+              <div className="mt-1.5 flex justify-between text-[10px] text-muted">
                 {["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6"].map((w) => (
                   <span key={w}>{w}</span>
                 ))}
@@ -204,7 +204,7 @@ export function HeroDashboard() {
                 ].map((row) => (
                   <li key={row.label} className="flex items-center justify-between gap-2">
                     <span className="text-[10.5px] font-medium text-royal-700">{row.label}</span>
-                    <span className={cn("rounded-full px-2 py-0.5 text-[9px] font-semibold whitespace-nowrap", row.style)}>
+                    <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap", row.style)}>
                       {row.status}
                     </span>
                   </li>
@@ -226,7 +226,7 @@ export function HeroDashboard() {
         </span>
         <span>
           <span className="block text-[11.5px] font-semibold text-white">Payer follow-up scheduled</span>
-          <span className="block text-[10px] text-royal-200/70">A/R worklist · sample</span>
+          <span className="block text-[10px] text-royal-200/90">A/R worklist · sample</span>
         </span>
       </div>
       <div
@@ -243,7 +243,7 @@ export function HeroDashboard() {
       </div>
       </div>
 
-      <figcaption id="hero-visual-caption" className="mt-6 text-center text-xs text-royal-200/50 sm:mt-14">
+      <figcaption id="hero-visual-caption" className="mt-6 text-center text-xs text-royal-200/85 sm:mt-14">
         <span className="sr-only">
           Illustration of a revenue cycle dashboard showing a claims workflow, accounts receivable aging, payment
           tracking and a denial worklist.{" "}
@@ -257,7 +257,7 @@ export function HeroDashboard() {
 function Tile({ label, short, children }: { label: string; short: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-line p-2.5 sm:rounded-2xl sm:p-3.5">
-      <span className="block truncate text-[9.5px] font-semibold text-royal-700 sm:text-[11px]">
+      <span className="block truncate text-[10px] font-semibold text-royal-700 sm:text-[11px]">
         <span className="sm:hidden">{short}</span>
         <span className="hidden sm:inline">{label}</span>
       </span>

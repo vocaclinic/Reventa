@@ -7,6 +7,7 @@ export const metadata = createMetadata({
   title: "Privacy Policy | Revdian",
   description: "How Revdian collects, uses, and protects information submitted through this website.",
   path: "/privacy-policy",
+  noIndex: true,
 });
 
 export default function PrivacyPolicyPage() {
@@ -39,7 +40,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Like most websites, our hosting provider may automatically record technical information such as IP address,
         browser type, pages visited, and the date and time of visits for security and operational purposes.
-        [Describe any analytics, cookies, or tracking tools once they are selected.]
+        {/* TODO(legal): Describe any analytics, cookies, or tracking tools once they are selected. */}
       </p>
 
       <h2>3. Protected health information</h2>
@@ -64,13 +65,13 @@ export default function PrivacyPolicyPage() {
       <p>
         We may share information with service providers who help us operate this website and manage inquiries (for
         example, hosting, email, or customer relationship management tools), subject to appropriate obligations. We may
-        also disclose information where required by law. [List categories of service providers once confirmed.]
+        also disclose information where required by law. {/* TODO(legal): List categories of service providers once confirmed. */}
       </p>
 
       <h2>6. Data retention</h2>
       <p>
         We retain inquiry information for as long as reasonably necessary to respond to you and for legitimate business
-        purposes, after which it is deleted or anonymized. [Specify retention periods.]
+        purposes, after which it is deleted or anonymized. {/* TODO(legal): Specify retention periods. */}
       </p>
 
       <h2>7. Security</h2>
@@ -83,8 +84,7 @@ export default function PrivacyPolicyPage() {
       <h2>8. Your choices and rights</h2>
       <p>
         Depending on where you live, you may have rights to request access to, correction of, or deletion of your
-        personal information. To make a request, contact us using the details below. [Add any state-specific
-        disclosures required for your business.]
+        personal information. To make a request, contact us using the details below. {/* TODO(legal): Add any state-specific disclosures required for your business. */}
       </p>
 
       <h2>9. Children&apos;s privacy</h2>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import Script from "next/script";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, CircleAlert, CircleCheck, LoaderCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -16,11 +17,25 @@ import {
   type ContactField,
   type ContactFormValues,
   type FieldErrors,
+  TURNSTILE_ACTION,
 } from "@/lib/contact/schema";
 import { contactPlaceholders, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-type Status = "idle" | "submitting" | "success" | "not_configured" | "error";
+type Status =
+  | "idle"
+  | "submitting"
+  | "success"
+  | "not_configured"
+  | "rate_limited"
+  | "verification_failed"
+  | "error";
+
+/** Statuses that show a message above the submit button. */
+const alertStatuses: Status[] = ["error", "not_configured", "rate_limited", "verification_failed"];
+
+// Optional Cloudflare Turnstile; the widget renders only when this is set (see lib/contact/turnstile.ts).
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const fieldOrder: ContactField[] = [
   "fullName",
@@ -35,7 +50,7 @@ const fieldOrder: ContactField[] = [
 ];
 
 const inputBase =
-  "block w-full rounded-xl border bg-white px-4 text-[0.95rem] text-royal-800 placeholder:text-muted/70 transition-colors focus:outline-none focus:ring-4";
+  "block w-full rounded-xl border bg-white px-4 text-[0.95rem] text-royal-800 placeholder:text-muted transition-colors focus:outline-none focus:ring-4";
 
 function inputClass(invalid: boolean) {
   return cn(
@@ -53,6 +68,14 @@ export function ContactForm() {
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [deliveryMode, setDeliveryMode] = useState<DeliveryMode>("email");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileResetRef = useRef<(() => void) | null>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  // Move focus to the confirmation so screen readers announce it.
+  useEffect(() => {
+    if (status === "success") successHeadingRef.current?.focus();
+  }, [status]);
 
   const visibleError = (field: ContactField) => (touched[field] ? errors[field] : undefined);
 
@@ -93,12 +116,21 @@ export function ContactForm() {
       return;
     }
 
+    if (turnstileSiteKey && !turnstileToken) {
+      setStatus("verification_failed");
+      return;
+    }
+
     setStatus("submitting");
-    const result = await submitContactForm(values);
+    const result = await submitContactForm(values, turnstileToken ?? undefined);
     if (result.status === "success") {
       setDeliveryMode(result.mode);
       setStatus("success");
-    } else if (result.status === "validation") {
+      return;
+    }
+    // Turnstile tokens are single-use, so get a fresh one before the next attempt.
+    turnstileResetRef.current?.();
+    if (result.status === "validation") {
       setErrors(result.errors);
       setStatus("idle");
       focusFirstError(result.errors);
@@ -111,10 +143,12 @@ export function ContactForm() {
     setValues(emptyContactForm);
     setErrors({});
     setTouched({});
+    setTurnstileToken(null);
     setStatus("idle");
   }
 
   if (status === "success") {
+    const firstName = values.fullName.trim().split(/\s+/)[0];
     return (
       <motion.div
         initial={{ opacity: 0, y: 8 }}
@@ -126,7 +160,9 @@ export function ContactForm() {
         <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-50 text-gold-700 ring-1 ring-gold-100">
           <CircleCheck aria-hidden="true" className="h-8 w-8" />
         </span>
-        <h2 className="mt-6 text-2xl font-medium">Thank you, {values.fullName.split(" ")[0]}.</h2>
+        <h2 ref={successHeadingRef} tabIndex={-1} className="mt-6 text-2xl font-medium outline-none">
+          {firstName ? `Thank you, ${firstName}.` : "Thank you."}
+        </h2>
         {deliveryMode === "console" ? (
           <p className="mt-3 max-w-md leading-relaxed text-body">
             <strong className="text-royal-800">Development mode:</strong> your submission passed validation and was logged
@@ -175,6 +211,7 @@ export function ContactForm() {
             type="email"
             inputMode="email"
             autoComplete="email"
+            spellCheck={false}
             placeholder="name@organization.com"
             maxLength={limits.email}
             value={values.email}
@@ -327,6 +364,11 @@ export function ContactForm() {
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          // Ask password managers not to autofill it; a filled honeypot is silently dropped.
+          data-1p-ignore=""
+          data-lpignore="true"
+          data-bwignore=""
+          data-form-type="other"
           value={values.website}
           onChange={(e) => update("website", e.target.value)}
         />
@@ -358,8 +400,12 @@ export function ContactForm() {
         <ErrorText id="phiAcknowledged-error" message={visibleError("phiAcknowledged")} />
       </div>
 
+      {turnstileSiteKey && (
+        <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} resetRef={turnstileResetRef} />
+      )}
+
       <AnimatePresence>
-        {(status === "error" || status === "not_configured") && (
+        {alertStatuses.includes(status) && (
           <motion.div
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
@@ -367,32 +413,39 @@ export function ContactForm() {
             role="alert"
             className={cn(
               "flex gap-3 rounded-xl border p-4 text-[0.92rem] leading-relaxed",
-              status === "error" ? "border-error-100 bg-error-50 text-error-700" : "border-royal-200 bg-royal-50 text-royal-800",
+              status === "not_configured"
+                ? "border-royal-200 bg-royal-50 text-royal-800"
+                : "border-error-100 bg-error-50 text-error-700",
             )}
           >
-            {status === "error" ? (
-              <CircleAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
-            ) : (
+            {status === "not_configured" ? (
               <Mail aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+            ) : (
+              <CircleAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
             )}
             <div>
-              {status === "error" ? (
+              {status === "error" && (
                 <p>
                   <strong>We couldn&apos;t send your request.</strong> Please check your connection and try again in a
                   moment. Your details are still in the form.
                 </p>
-              ) : (
+              )}
+              {status === "rate_limited" && (
+                <p>
+                  <strong>Too many requests.</strong> Your request was not sent. Please wait a few minutes and try again,
+                  or email us at <ContactEmail />. Your details are still in the form.
+                </p>
+              )}
+              {status === "verification_failed" && (
+                <p>
+                  <strong>We couldn&apos;t verify your request.</strong> Please complete the security check above, then
+                  submit again. Your details are still in the form.
+                </p>
+              )}
+              {status === "not_configured" && (
                 <p>
                   <strong>Online submissions aren&apos;t enabled yet.</strong> Your request was not sent. Please contact
-                  us directly at{" "}
-                  {siteConfig.contact.email ? (
-                    <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold underline">
-                      {siteConfig.contact.email}
-                    </a>
-                  ) : (
-                    <span className="italic">{contactPlaceholders.email}</span>
-                  )}
-                  .
+                  us directly at <ContactEmail />.
                 </p>
               )}
             </div>
@@ -414,6 +467,72 @@ export function ContactForm() {
         {submitting ? "Sending your request" : ""}
       </p>
     </form>
+  );
+}
+
+function ContactEmail() {
+  return siteConfig.contact.email ? (
+    <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold underline">
+      {siteConfig.contact.email}
+    </a>
+  ) : (
+    <span className="italic">{contactPlaceholders.email}</span>
+  );
+}
+
+type TurnstileApi = {
+  render: (container: HTMLElement, options: Record<string, unknown>) => string | null | undefined;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+};
+
+/** Cloudflare Turnstile widget, rendered explicitly so it survives remounts (e.g. "Submit another request"). */
+function TurnstileWidget({
+  siteKey,
+  onToken,
+  resetRef,
+}: {
+  siteKey: string;
+  onToken: (token: string | null) => void;
+  resetRef: RefObject<(() => void) | null>;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scriptReady, setScriptReady] = useState(false);
+
+  useEffect(() => {
+    const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+    const container = containerRef.current;
+    if (!scriptReady || !api || !container) return;
+
+    const widgetId = api.render(container, {
+      sitekey: siteKey,
+      action: TURNSTILE_ACTION,
+      theme: "light",
+      size: "flexible",
+      callback: (token: string) => onToken(token),
+      "expired-callback": () => onToken(null),
+      "error-callback": () => onToken(null),
+    });
+    if (!widgetId) return;
+    resetRef.current = () => {
+      onToken(null);
+      api.reset(widgetId);
+    };
+    return () => {
+      resetRef.current = null;
+      api.remove(widgetId);
+    };
+  }, [scriptReady, siteKey, onToken, resetRef]);
+
+  return (
+    <>
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={() => setScriptReady(true)}
+      />
+      <div ref={containerRef} className="min-h-[65px]" />
+    </>
   );
 }
 

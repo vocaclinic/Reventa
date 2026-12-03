@@ -29,7 +29,7 @@ export function CardGrid({
           <Reveal key={item.title} delay={(index % columns) * 0.06} className="h-full">
             <article
               className={cn(
-                "group h-full rounded-[28px] border border-line p-8 transition-all duration-500 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-gold-200 hover:shadow-lift",
+                "group h-full rounded-[28px] border border-line p-8 transition-[transform,background-color,border-color,color,box-shadow,width,opacity] duration-500 ease-[var(--ease-brand)] hover:-translate-y-1 hover:border-gold-200 hover:shadow-lift",
                 tone === "white" ? "bg-white" : "bg-ivory",
               )}
             >

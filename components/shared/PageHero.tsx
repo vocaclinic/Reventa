@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container, Eyebrow } from "@/components/ui/Layout";
-import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,11 +30,6 @@ export function PageHero({
     <div className="bg-ivory px-2.5 pt-1 sm:px-4 sm:pt-2">
     <section className="bg-royal-stage stage-frame relative isolate overflow-hidden text-royal-200">
       <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-gold-400/15"
-      />
       <Container
         className={cn(
           "py-16 sm:py-20 lg:py-28",
@@ -58,7 +52,7 @@ export function PageHero({
               </li>
             </ol>
           </nav>
-          <Reveal>
+          <div>
             {eyebrow && (
               <Eyebrow tone="dark" className="mt-10">
                 {eyebrow}
@@ -68,9 +62,9 @@ export function PageHero({
             {description && <p className="mt-7 max-w-2xl text-lg leading-relaxed text-royal-100/90 sm:text-xl">{description}</p>}
             {actions && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{actions}</div>}
             {children}
-          </Reveal>
+          </div>
         </div>
-        {aside && <Reveal delay={0.12}>{aside}</Reveal>}
+        {aside && <div>{aside}</div>}
       </Container>
     </section>
     </div>

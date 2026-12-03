@@ -22,7 +22,6 @@
   --color-royal-800: #203966;
   --color-royal-700: #243F70;
   --color-royal-600: #34528A;
-  --color-royal-500: #4F6A9C;
   --color-royal-200: #C8D1E2;
   --color-royal-100: #E3E8F1;
   --color-royal-50: #F0F3F8;
@@ -36,9 +35,8 @@
   --color-gold-50: #FAF5E8;
 
   --color-ivory: #F7F4ED;
-  --color-ivory-deep: #EFEADF;
   --color-body: #48556F;
-  --color-muted: #6B7590;
+  --color-muted: #5F6984;
   --color-line: #E6E0D2;
 
   /* Functional only: form validation messages. Not a brand colour. */
@@ -55,7 +53,6 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-marquee: marquee 48s linear infinite;
-  --animate-shimmer: shimmer 3.2s var(--ease-brand) infinite;
 
   @keyframes marquee {
     from {
@@ -66,14 +63,6 @@
     }
   }
 
-  @keyframes shimmer {
-    0% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -200% 0;
-    }
-  }
 }
 
 @layer base {
@@ -140,20 +129,6 @@
 }
 
 /* Fine technical grid used behind light panels */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(28 51 95 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(28 51 95 / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-@utility bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
 /* Film-grain texture that gives dark surfaces a printed, tactile finish */
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -188,14 +163,6 @@
 /* Hairline gold rule */
 @utility rule-gold {
   background-image: linear-gradient(90deg, transparent, rgb(212 175 103 / 0.7), transparent);
-}
-
-@utility mask-fade-y {
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 
 @utility mask-fade-x {
@@ -256,4 +223,10 @@
 
 .animate-pulse-ring {
   animation: pulse-ring 2.4s var(--ease-brand) infinite;
+}
+
+/* Set by the header for a moment after each page change so its look switches without a cross-fade. */
+header[data-instant],
+header[data-instant] * {
+  transition: none !important;
 }

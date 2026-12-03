@@ -76,13 +76,21 @@ function isLocalHost(host: string) {
   return host === "localhost" || host === "127.0.0.1" || host === "::1";
 }
 
-async function deliverViaSmtp(lead: Lead): Promise<DeliveryResult> {
+/** Reads the SMTP settings, or returns null when they are incomplete. */
+function smtpSettings() {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const from = process.env.CONTACT_FROM_EMAIL || (user ? `"${siteConfig.name} Website" <${user}>` : "");
   const to = process.env.CONTACT_TO_EMAIL || siteConfig.contact.email;
-  if (!host || !from || !to || Boolean(user) !== Boolean(pass)) return { ok: false, code: "NOT_CONFIGURED" };
+  if (!host || !from || !to || Boolean(user) !== Boolean(pass)) return null;
+  return { host, user, pass, from, to };
+}
+
+async function deliverViaSmtp(lead: Lead): Promise<DeliveryResult> {
+  const settings = smtpSettings();
+  if (!settings) return { ok: false, code: "NOT_CONFIGURED" };
+  const { host, user, pass, from, to } = settings;
 
   const port = Number(process.env.SMTP_PORT || 465);
   // Port 465 uses implicit TLS; other ports (usually 587) upgrade with STARTTLS.
@@ -150,6 +158,23 @@ function deliverViaConsole(lead: Lead): DeliveryResult {
   if (process.env.NODE_ENV === "production") return { ok: false, code: "NOT_CONFIGURED" };
   console.info("[contact] Development submission (not delivered):", JSON.stringify(lead, null, 2));
   return { ok: true, mode: "console" };
+}
+
+/**
+ * The mode a submission would be delivered with right now, or null when delivery
+ * isn't configured. Mirrors the checks in the providers above without sending anything.
+ */
+export function configuredDeliveryMode(): DeliveryMode | null {
+  switch (process.env.CONTACT_PROVIDER) {
+    case "smtp":
+      return smtpSettings() ? "email" : null;
+    case "webhook":
+      return process.env.CONTACT_WEBHOOK_URL ? "webhook" : null;
+    case "console":
+      return process.env.NODE_ENV === "production" ? null : "console";
+    default:
+      return null;
+  }
 }
 
 export async function deliverLead(lead: Lead): Promise<DeliveryResult> {

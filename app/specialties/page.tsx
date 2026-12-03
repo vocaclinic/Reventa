@@ -31,7 +31,7 @@ export default function SpecialtiesPage() {
         breadcrumb="Specialties"
         eyebrow="Specialties"
         title="Specialty-Focused Revenue Cycle Management"
-        description="Revenue cycle work is never one-size-fits-all. We begin with Home Health and Hospice — and build each workflow around the rules, documentation, and payers specific to that specialty."
+        description="Revenue cycle work is never one-size-fits-all. We specialize in Home Health and Hospice, and build each workflow around the rules, documentation, and payers specific to that specialty."
         actions={
           <ButtonLink href="/contact" variant="accent" size="lg" arrow>
             Book a Consultation
@@ -41,7 +41,7 @@ export default function SpecialtiesPage() {
 
       <Section labelledBy="focus-heading">
         <Container>
-          <SectionHeading id="focus-heading" eyebrow="Current focus" title="Where We Focus Today" />
+          <SectionHeading id="focus-heading" eyebrow="Our specialties" title="Two Specialties, Built Separately" />
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {[
               {
@@ -66,7 +66,7 @@ export default function SpecialtiesPage() {
               const Icon = item.icon;
               return (
                 <Reveal key={item.href} delay={index * 0.08} className="h-full">
-                  <article className="group flex h-full flex-col rounded-[28px] border border-line bg-ivory p-8 transition-all duration-300 hover:border-gold-200 hover:shadow-lift sm:p-10">
+                  <article className="group flex h-full flex-col rounded-[28px] border border-line bg-ivory p-8 transition-[transform,background-color,border-color,color,box-shadow,width,opacity] duration-300 hover:border-gold-200 hover:shadow-lift sm:p-10">
                     <IconTile tone="royal">
                       <Icon aria-hidden="true" />
                     </IconTile>
@@ -97,9 +97,31 @@ export default function SpecialtiesPage() {
             description="Both specialties are reimbursed by Medicare, but the rules, notices, and documentation that drive billing are distinct. Here is a simplified overview of how they differ."
           />
           <Reveal>
-            <div className="mt-14 overflow-hidden rounded-2xl border border-line bg-white shadow-soft">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[680px] text-left">
+            {/* Phones: one card per area, so both specialties are visible without sideways scrolling. */}
+            <ul className="mt-12 space-y-4 md:hidden">
+              {comparison.map((row) => (
+                <li key={row.label} className="rounded-2xl border border-line bg-white p-5 shadow-soft">
+                  <h3 className="font-sans text-[0.95rem] font-semibold text-royal-800">{row.label}</h3>
+                  <dl className="mt-3 space-y-3 text-[0.95rem] leading-relaxed">
+                    <div>
+                      <dt className="flex items-center gap-2 font-medium text-gold-700">
+                        <House aria-hidden="true" className="h-4 w-4" /> Home Health
+                      </dt>
+                      <dd className="mt-0.5">{row.homeHealth}</dd>
+                    </div>
+                    <div className="border-t border-line pt-3">
+                      <dt className="flex items-center gap-2 font-medium text-gold-700">
+                        <HeartHandshake aria-hidden="true" className="h-4 w-4" /> Hospice
+                      </dt>
+                      <dd className="mt-0.5">{row.hospice}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-14 hidden overflow-hidden rounded-2xl border border-line bg-white shadow-soft md:block">
+              <div>
+                <table className="w-full text-left">
                   <caption className="sr-only">Comparison of Home Health and Hospice billing characteristics</caption>
                   <thead>
                     <tr className="border-b border-line bg-royal-900 text-white">

@@ -50,7 +50,7 @@ const approach = [
     icon: Eye,
     title: "Transparent partnership",
     description:
-      "Agreed metrics, regular reporting, and open communication mean you always know where things stand.",
+      "Agreed metrics, regular reporting, and open communication keep you informed about where things stand.",
   },
 ];
 
@@ -112,7 +112,6 @@ export default function AboutPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal className="h-full">
               <article className="relative isolate h-full overflow-hidden rounded-[28px] bg-royal-900 p-9 sm:p-12">
-                <div aria-hidden="true" className="bg-grid-dark mask-fade-b absolute inset-0 -z-10" />
                 <div aria-hidden="true" className="absolute -top-20 -right-20 -z-10 h-64 w-64 rounded-full bg-gold-500/20 blur-3xl" />
                 <div>
                   <IconTile tone="dark">
@@ -166,7 +165,7 @@ export default function AboutPage() {
             id="values-heading"
             eyebrow="Core values"
             title="The Values Behind Our Work"
-            description="What our clients can expect from us, every day."
+            description="What you can expect from us when we work together."
           />
           <div className="mt-14">
             <CardGrid items={values} columns={3} />

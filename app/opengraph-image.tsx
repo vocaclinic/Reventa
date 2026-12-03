@@ -1,25 +1,30 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import {
-  CROSS_GRADIENT,
-  CROSS_PATH,
-  MARK_BODY_WIDTH,
-  MARK_VIEWBOX,
-  R_BODY_PATH,
-  R_LEG_PATH,
-  V_ARM_GRADIENT_Y,
-  V_ARM_PATH,
-  V_ARM_WIDTH,
-  markColors,
-} from "@/components/brand/paths";
-
-const mark = markColors.dark;
+import { markImage } from "@/components/brand/markImage";
 import { siteConfig } from "@/lib/site";
 
-export const alt = `${siteConfig.name} — ${siteConfig.tagline} Healthcare revenue cycle management.`;
+export const alt = `${siteConfig.name} — ${siteConfig.tagline} Revenue cycle management for Home Health and Hospice.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+/** The site's own typefaces, so the shared image matches the website (Satori can't use next/font). */
+async function loadFonts() {
+  const dir = join(process.cwd(), "assets/fonts");
+  const [serif, serifItalic, logo, sans] = await Promise.all(
+    ["newsreader-regular.woff", "newsreader-italic.woff", "plus-jakarta-sans-bold.woff", "geist-regular.woff"].map(
+      (file) => readFile(join(dir, file)),
+    ),
+  );
+  return [
+    { name: "Newsreader", data: serif, weight: 400 as const, style: "normal" as const },
+    { name: "Newsreader", data: serifItalic, weight: 400 as const, style: "italic" as const },
+    { name: "Plus Jakarta Sans", data: logo, weight: 700 as const, style: "normal" as const },
+    { name: "Geist", data: sans, weight: 400 as const, style: "normal" as const },
+  ];
+}
+
+export default async function OpengraphImage() {
   return new ImageResponse(
     (
       <div
@@ -29,64 +34,42 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 84px",
-          background: "#243F70",
-          backgroundImage:
-            "radial-gradient(circle at 88% 0%, rgba(212,175,103,0.38), transparent 48%), radial-gradient(circle at 0% 100%, rgba(36,63,112,0.7), transparent 52%)",
+          padding: "76px 88px",
+          backgroundColor: "#1C335F",
+          backgroundImage: "linear-gradient(160deg, #2B4A82 0%, #243F70 45%, #172B52 100%)",
           color: "#FFFFFF",
-          fontFamily: "serif",
+          fontFamily: "Newsreader",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <svg width="84" height="84" viewBox={MARK_VIEWBOX}>
-            <defs>
-              <linearGradient
-                id="arm"
-                gradientUnits="userSpaceOnUse"
-                x1="0"
-                y1={V_ARM_GRADIENT_Y[0]}
-                x2="0"
-                y2={V_ARM_GRADIENT_Y[1]}
-              >
-                <stop offset="0" stopColor={mark.armTop} />
-                <stop offset="1" stopColor={mark.body} />
-              </linearGradient>
-              <linearGradient id="cross" gradientUnits="userSpaceOnUse" {...CROSS_GRADIENT}>
-                <stop offset="0" stopColor={mark.cross[0]} />
-                <stop offset="0.5" stopColor={mark.cross[1]} />
-                <stop offset="1" stopColor={mark.cross[2]} />
-              </linearGradient>
-            </defs>
-            <path d={R_BODY_PATH} fill="none" stroke={mark.body} strokeWidth={MARK_BODY_WIDTH} />
-            <path d={R_LEG_PATH} fill={mark.body} />
-            <path d={V_ARM_PATH} fill="none" stroke="url(#arm)" strokeWidth={V_ARM_WIDTH} strokeLinecap="round" />
-            <path d={CROSS_PATH} fill="url(#cross)" />
-          </svg>
-          <div style={{ fontSize: 52, fontWeight: 700, letterSpacing: -1, fontFamily: "sans-serif" }}>Revdian</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {markImage(80)}
+          <div style={{ fontFamily: "Plus Jakarta Sans", fontSize: 50, fontWeight: 700, letterSpacing: -1.2 }}>
+            Revdian
+          </div>
         </div>
+
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3 }}>Revenue,</div>
-          <div style={{ fontSize: 104, lineHeight: 1.05, letterSpacing: -3, color: "#D4AF67", fontStyle: "italic" }}>
+          <div style={{ fontSize: 120, lineHeight: 1, letterSpacing: -3.6 }}>Revenue,</div>
+          <div style={{ fontSize: 120, lineHeight: 1.08, letterSpacing: -3.6, color: "#D4AF67", fontStyle: "italic" }}>
             guarded.
           </div>
           <div
             style={{
-              marginTop: 36,
+              marginTop: 34,
               display: "flex",
               alignItems: "center",
-              gap: 18,
-              fontSize: 26,
-              color: "#C8D1E2",
-              fontFamily: "sans-serif",
-              letterSpacing: 1,
+              gap: 20,
+              fontFamily: "Geist",
+              fontSize: 28,
+              color: "#E3E8F1",
             }}
           >
-            <div style={{ width: 48, height: 1, background: "#D4AF67" }} />
-            Healthcare Revenue Cycle Management · Home Health · Hospice
+            <div style={{ width: 56, height: 2, backgroundColor: "#D4AF67" }} />
+            Revenue cycle management for Home Health and Hospice
           </div>
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: await loadFonts() },
   );
 }

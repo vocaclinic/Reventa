@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroDashboard } from "@/components/visuals/HeroDashboard";
+import { WorkflowTicker } from "./WorkflowTicker";
 
 const assurances = [
   { label: "Home Health & Hospice", detail: "Specialty-first workflows" },
@@ -29,18 +30,9 @@ export function Hero() {
     <section className="bg-ivory px-2.5 pt-1 sm:px-4 sm:pt-2">
       <div className="bg-royal-stage stage-frame relative isolate overflow-hidden text-royal-200">
         <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0 -z-10" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-16 -right-48 -z-10 h-[40rem] w-[40rem] rounded-full border border-gold-400/15"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-40 -right-24 -z-10 h-[30rem] w-[30rem] rounded-full border border-gold-400/10"
-        />
 
-        <Container className="grid items-center gap-20 pt-16 pb-20 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pt-24 lg:pb-28">
-          <Reveal>
+        <Container className="grid items-center gap-16 pt-32 pb-20 sm:pt-36 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pt-40 lg:pb-28">
+          <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-gold-400/30 bg-white/[0.06] py-1.5 pr-4 pl-1.5 text-[0.8rem] font-medium text-royal-100 backdrop-blur">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-400 text-royal-900">
                 <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
@@ -76,7 +68,7 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.15}>
             <HeroDashboard />
@@ -86,17 +78,7 @@ export function Hero() {
 
       {/* Workflow ticker, set on the ivory page below the stage */}
       <div className="py-7 sm:py-9">
-        <p className="sr-only">Workflows we support: {workflowTerms.join(", ")}.</p>
-        <div aria-hidden="true" className="mask-fade-x flex overflow-hidden">
-          <div className="animate-marquee flex shrink-0 items-center gap-10 pr-10 motion-reduce:animate-none">
-            {[...workflowTerms, ...workflowTerms].map((term, index) => (
-              <span key={`${term}-${index}`} className="flex items-center gap-10 whitespace-nowrap">
-                <span className="font-display text-xl text-royal-700/80 italic">{term}</span>
-                <span className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
-              </span>
-            ))}
-          </div>
-        </div>
+        <WorkflowTicker terms={workflowTerms} />
       </div>
     </section>
   );

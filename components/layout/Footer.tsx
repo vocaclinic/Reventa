@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
 import { footerNav } from "@/lib/navigation";
 import { contactPlaceholders, siteConfig } from "@/lib/site";
@@ -29,27 +28,17 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="bg-ivory px-2.5 pb-2.5 sm:px-4 sm:pb-4">
+    <div id="site-footer" className="bg-ivory px-2.5 pb-2.5 sm:px-4 sm:pb-4">
     <footer className="bg-royal-stage stage-frame relative isolate overflow-hidden text-royal-200">
       <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 -z-10" />
       <Container className="relative">
-        {/* Statement row */}
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 py-16 lg:flex-row lg:items-end lg:py-20">
-          <p className="max-w-2xl font-display text-4xl leading-[1.05] tracking-[-0.025em] text-white sm:text-5xl lg:text-6xl">
-            Revenue, <em className="text-gold-gradient pr-1">guarded.</em>
-            <span className="mt-3 block text-2xl text-royal-200/85 sm:text-3xl">So your team can stay focused on care.</span>
-          </p>
-          <ButtonLink href="/contact" variant="accent" size="lg" arrow>
-            Book a Consultation
-          </ButtonLink>
-        </div>
 
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-12 pt-16 pb-16 sm:grid-cols-2 lg:pt-20 lg:grid-cols-12 lg:gap-8">
           <div className="sm:col-span-2 lg:col-span-4">
             <Logo tone="dark" tagline />
             <p className="mt-6 max-w-sm text-[0.94rem] leading-relaxed text-royal-100/85">
-              Technology-enabled revenue cycle management support for Home Health, Hospice, and growing healthcare
-              organizations across the United States.
+              Revenue cycle management for Home Health and Hospice providers across the United States: billing, claims,
+              A/R, and denial follow-up with clear reporting.
             </p>
             <p className="mt-6 max-w-sm font-display text-[1.05rem] text-royal-200/80 italic">
               Rev·di·an: from <span className="text-gold-400 not-italic">revenue</span> and{" "}

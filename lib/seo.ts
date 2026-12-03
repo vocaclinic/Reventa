@@ -13,11 +13,14 @@ type PageMetadataInput = {
   description: string;
   /** Route path, e.g. "/services". Used for the canonical URL. */
   path: string;
+  /** Keep the page out of search results (e.g. legal templates awaiting counsel review). */
+  noIndex?: boolean;
 };
 
 /** Builds consistent per-page metadata: title, description, canonical and social tags. */
-export function createMetadata({ title, description, path }: PageMetadataInput): Metadata {
+export function createMetadata({ title, description, path, noIndex = false }: PageMetadataInput): Metadata {
   return {
+    ...(noIndex && { robots: { index: false, follow: true } }),
     title: { absolute: title },
     description,
     alternates: { canonical: path },
